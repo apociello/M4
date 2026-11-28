@@ -1,0 +1,86 @@
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { bookFormSchema, STATUSES, STATUS_LABELS } from '../schemas/book.js';
+import FieldError from './FieldError.jsx';
+import '../styles/BookForm.css';
+
+const DEFAULT_VALUES = { title: '', author: '', isbn: '', status: 'pending' };
+
+function BookForm() {
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(bookFormSchema),
+    defaultValues: DEFAULT_VALUES,
+  });
+
+  function onSubmit() {
+    reset();
+  }
+
+  return (
+    <form className="book-form" onSubmit={handleSubmit(onSubmit)} noValidate>
+      <div className="field">
+        <label htmlFor="title">Title</label>
+        <input
+          id="title"
+          {...register('title')}
+          aria-invalid={!!errors.title}
+          aria-describedby={errors.title ? 'title-error' : undefined}
+        />
+        <FieldError id="title-error" error={errors.title} />
+      </div>
+
+      <div className="field">
+        <label htmlFor="author">Author</label>
+        <input
+          id="author"
+          {...register('author')}
+          aria-invalid={!!errors.author}
+          aria-describedby={errors.author ? 'author-error' : undefined}
+        />
+        <FieldError id="author-error" error={errors.author} />
+      </div>
+
+      <div className="field">
+        <label htmlFor="isbn">ISBN</label>
+        <input
+          id="isbn"
+          inputMode="numeric"
+          placeholder="978-0-451-52493-5"
+          {...register('isbn')}
+          aria-invalid={!!errors.isbn}
+          aria-describedby={errors.isbn ? 'isbn-hint isbn-error' : 'isbn-hint'}
+        />
+        <p id="isbn-hint" className="hint">
+          10 or 13 digits, on the back cover. Hyphens are fine.
+        </p>
+        <FieldError id="isbn-error" error={errors.isbn} />
+      </div>
+
+      <div className="field">
+        <label htmlFor="status">Status</label>
+        <select
+          id="status"
+          {...register('status')}
+          aria-invalid={!!errors.status}
+          aria-describedby={errors.status ? 'status-error' : undefined}
+        >
+          {STATUSES.map((status) => (
+            <option key={status} value={status}>
+              {STATUS_LABELS[status]}
+            </option>
+          ))}
+        </select>
+        <FieldError id="status-error" error={errors.status} />
+      </div>
+
+      <button type="submit">Add book</button>
+    </form>
+  );
+}
+
+export default BookForm;
