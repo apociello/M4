@@ -27,6 +27,14 @@
       "author": "Gabriel García Márquez",
       "isbn": "9788497592208",
       "status": "pending"
+    },
+    {
+      "title": "Dune",
+      "author": "Frank Herbert",
+      "isbn": "9780441172719",
+      "status": "pending",
+      "id": "FzvE3sveXcY"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

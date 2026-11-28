@@ -1,6 +1,8 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { bookFormSchema, STATUSES, STATUS_LABELS } from '../schemas/book.js';
+import { createBook } from '../services/books.js';
 import FieldError from './FieldError.jsx';
 import '../styles/BookForm.css';
 
@@ -17,8 +19,18 @@ function BookForm() {
     defaultValues: DEFAULT_VALUES,
   });
 
-  function onSubmit() {
-    reset();
+  const queryClient = useQueryClient();
+  const mutation = useMutation({
+    mutationFn: createBook,
+    onSuccess: () => {
+      // The cached list is now outdated: mark it stale so it is fetched again
+      queryClient.invalidateQueries({ queryKey: ['books'] });
+      reset();
+    },
+  });
+
+  function onSubmit(book) {
+    mutation.mutate(book);
   }
 
   return (
@@ -78,7 +90,20 @@ function BookForm() {
         <FieldError id="status-error" error={errors.status} />
       </div>
 
-      <button type="submit">Add book</button>
+      <button type="submit" disabled={mutation.isPending}>
+        {mutation.isPending ? 'Adding…' : 'Add book'}
+      </button>
+
+      {mutation.isError && (
+        <p role="alert" className="error">
+          {mutation.error.message}
+        </p>
+      )}
+      {mutation.isSuccess && (
+        <p role="status" className="success">
+          Book added to your shelf!
+        </p>
+      )}
     </form>
   );
 }

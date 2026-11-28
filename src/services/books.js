@@ -1,11 +1,11 @@
-import { booksSchema } from '../schemas/book.js';
+import { bookSchema, booksSchema } from '../schemas/book.js';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
-async function request(path) {
+async function request(path, options) {
   let response;
   try {
-    response = await fetch(`${API_URL}${path}`);
+    response = await fetch(`${API_URL}${path}`, options);
   } catch {
     // fetch only rejects when there is no connection at all
     throw new Error('Could not connect to the server. Is the API running?');
@@ -18,13 +18,25 @@ async function request(path) {
   return response.json();
 }
 
-export async function getBooks() {
-  const data = await request('/books');
-
-  // Never trust the API: check the shape before the UI uses it
-  const result = booksSchema.safeParse(data);
+// Never trust the API: check the shape before the UI uses it
+function validate(schema, data) {
+  const result = schema.safeParse(data);
   if (!result.success) {
     throw new Error('The server sent the books in an unexpected format.');
   }
   return result.data;
+}
+
+export async function getBooks() {
+  const data = await request('/books');
+  return validate(booksSchema, data);
+}
+
+export async function createBook(book) {
+  const data = await request('/books', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(book),
+  });
+  return validate(bookSchema, data);
 }
