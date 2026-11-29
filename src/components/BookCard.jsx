@@ -38,7 +38,6 @@ function BookCard({ book }) {
           id={selectId}
           className={`status-${status}`}
           value={status}
-          disabled={statusMutation.isPending}
           onChange={(event) =>
             statusMutation.mutate({ id: book.id, status: event.target.value })
           }

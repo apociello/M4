@@ -8,13 +8,7 @@ import '../styles/BookList.css';
 function BookList() {
   const [filter, setFilter] = useState('all');
 
-  const {
-    data: books,
-    isPending,
-    isError,
-    error,
-    isFetching,
-  } = useQuery({
+  const { data: books, isPending, isError, error } = useQuery({
     queryKey: ['books', filter],
     queryFn: () => getBooks(filter),
     placeholderData: keepPreviousData,
@@ -46,8 +40,6 @@ function BookList() {
   return (
     <>
       <StatusFilter value={filter} onChange={setFilter} />
-      {/* isFetching: there is data on screen, but a newer version is on its way */}
-      {isFetching && !isPending && <p className="updating">Updating…</p>}
       {content}
     </>
   );

@@ -5,7 +5,7 @@
       "title": "1984",
       "author": "George Orwell",
       "isbn": "9780451524935",
-      "status": "read"
+      "status": "pending"
     },
     {
       "id": "2",
@@ -19,7 +19,7 @@
       "title": "Pride and Prejudice",
       "author": "Jane Austen",
       "isbn": "9780141439518",
-      "status": "read"
+      "status": "reading"
     },
     {
       "id": "4",
