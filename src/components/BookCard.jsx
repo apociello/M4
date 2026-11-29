@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { STATUSES, STATUS_LABELS } from '../schemas/book.js';
 import { deleteBook, updateBookStatus } from '../services/books.js';
+import '../styles/BookCard.css';
 
 function BookCard({ book }) {
   const queryClient = useQueryClient();

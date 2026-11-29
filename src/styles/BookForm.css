@@ -46,7 +46,3 @@
   opacity: 0.6;
   cursor: wait;
 }
-
-.success {
-  color: var(--success);
-}

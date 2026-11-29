@@ -34,8 +34,11 @@ select:focus-visible {
   outline-offset: 1px;
 }
 
-.app {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
+/* Messages used by several components */
+.error {
+  color: var(--error);
+}
+
+.success {
+  color: var(--success);
 }

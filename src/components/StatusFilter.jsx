@@ -1,4 +1,5 @@
 import { STATUSES, STATUS_LABELS } from '../schemas/book.js';
+import '../styles/StatusFilter.css';
 
 const OPTIONS = ['all', ...STATUSES];
 
