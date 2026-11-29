@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Trash2 } from 'lucide-react';
 import { STATUSES, STATUS_LABELS } from '../schemas/book.js';
 import { deleteBook, updateBookStatus } from '../services/books.js';
+import BookCover from './BookCover.jsx';
 import '../styles/BookCard.css';
 
 function BookCard({ book, onDeleted }) {
@@ -32,9 +33,13 @@ function BookCard({ book, onDeleted }) {
 
   return (
     <li className="book-card">
+      <BookCover isbn={book.isbn} />
       <div className="book-info">
-        <h3>{book.title}</h3>
-        <p className="book-author">{book.author}</p>
+        {/* title: the full text on hover, since long ones are cut with "…" */}
+        <h3 title={book.title}>{book.title}</h3>
+        <p className="book-author" title={book.author}>
+          {book.author}
+        </p>
         <p className="book-isbn">ISBN {book.isbn}</p>
 
         <div className="book-actions">

@@ -1,33 +1,81 @@
+/* Cover on the left, details on the right */
 .book-card {
+  display: flex;
+  gap: 1rem;
   padding: 1.25rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
 }
 
-.book-info h3 {
-  font-size: 1.125rem;
+/* The same 2:3 box (a book's shape) for every cover.
+   object-fit: contain fits the whole image inside: never cropped or squashed */
+.book-cover {
+  flex-shrink: 0;
+  align-self: flex-start;
+  width: 96px;
+  height: 144px;
+  object-fit: contain;
+  /* If a cover is shorter than the box, keep it at the top (default is centred) */
+  object-position: top;
+  border-radius: 4px;
 }
 
-.book-author {
-  margin-top: 0.125rem;
+/* Shown when Open Library has no cover for this ISBN */
+.book-cover-empty {
+  background: var(--surface-hover);
+  display: grid;
+  place-items: center;
   color: var(--text-muted);
 }
 
+/* Column so the actions row can be pushed to the bottom */
+.book-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  /* A very long word with no spaces breaks instead of overflowing */
+  overflow-wrap: anywhere;
+}
+
+/* Long titles: two lines at most, then "…" */
+.book-info h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-size: 1.125rem;
+}
+
+/* Long author names: one line, then "…" */
+.book-author {
+  margin-top: 0.125rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+}
+
+/* margin-bottom: minimum gap above the line when the card has no spare space */
 .book-isbn {
   margin-top: 0.5rem;
+  margin-bottom: 1rem;
   color: var(--text-muted);
   font-size: 0.75rem;
   opacity: 0.8;
 }
 
+/* margin-top: auto takes all the spare space, so in a tall card
+   the line, the status and the bin sit at the bottom */
 .book-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 1rem;
+  margin-top: auto;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
 }
