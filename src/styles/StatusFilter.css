@@ -1,22 +1,31 @@
 .status-filter {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
 
 .status-filter button {
-  padding: 0.25rem 0.75rem;
-  border: 1px solid var(--text-muted);
-  border-radius: 4px;
+  padding: 0.375rem 1rem;
+  border: none;
+  border-radius: 6px;
   background: transparent;
-  color: var(--text);
+  color: var(--text-muted);
   font: inherit;
+  font-size: 0.875rem;
   cursor: pointer;
 }
 
+/* Hover only on the options you can still pick */
+.status-filter button:not([aria-pressed='true']):hover {
+  background: var(--surface-hover);
+}
+
 .status-filter [aria-pressed='true'] {
-  border-color: var(--accent);
   background: var(--accent);
   color: var(--bg);
+  font-weight: 600;
 }

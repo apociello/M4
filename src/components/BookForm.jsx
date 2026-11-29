@@ -8,7 +8,7 @@ import '../styles/BookForm.css';
 
 const DEFAULT_VALUES = { title: '', author: '', isbn: '', status: 'pending' };
 
-function BookForm() {
+function BookForm({ onAdded, onCancel }) {
   const {
     register,
     handleSubmit,
@@ -22,10 +22,11 @@ function BookForm() {
   const queryClient = useQueryClient();
   const mutation = useMutation({
     mutationFn: createBook,
-    onSuccess: () => {
+    onSuccess: (book) => {
       // The cached list is now outdated: mark it stale so it is fetched again
       queryClient.invalidateQueries({ queryKey: ['books'] });
       reset();
+      onAdded(book);
     },
   });
 
@@ -34,7 +35,12 @@ function BookForm() {
   }
 
   return (
-    <form className="book-form" onSubmit={handleSubmit(onSubmit)} noValidate>
+    <form
+      className="book-form"
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+      autoComplete="off"
+    >
       <div className="field">
         <label htmlFor="title">Title</label>
         <input
@@ -75,35 +81,41 @@ function BookForm() {
 
       <div className="field">
         <label htmlFor="status">Status</label>
-        <select
-          id="status"
-          {...register('status')}
-          aria-invalid={!!errors.status}
-          aria-describedby={errors.status ? 'status-error' : undefined}
-        >
-          {STATUSES.map((status) => (
-            <option key={status} value={status}>
-              {STATUS_LABELS[status]}
-            </option>
-          ))}
-        </select>
+        <div className="select-wrap">
+          <select
+            id="status"
+            {...register('status')}
+            aria-invalid={!!errors.status}
+            aria-describedby={errors.status ? 'status-error' : undefined}
+          >
+            {STATUSES.map((status) => (
+              <option key={status} value={status}>
+                {STATUS_LABELS[status]}
+              </option>
+            ))}
+          </select>
+        </div>
         <FieldError id="status-error" error={errors.status} />
       </div>
 
-      <button type="submit" disabled={mutation.isPending}>
-        {mutation.isPending ? 'Adding…' : 'Add book'}
-      </button>
-
       {mutation.isError && (
-        <p role="alert" className="error">
+        <p role="alert" className="error form-error">
           {mutation.error.message}
         </p>
       )}
-      {mutation.isSuccess && (
-        <p role="status" className="success">
-          Book added to your shelf!
-        </p>
-      )}
+
+      <div className="form-footer">
+        <button type="button" className="button-secondary" onClick={onCancel}>
+          Cancel
+        </button>
+        <button
+          type="submit"
+          className="button-primary"
+          disabled={mutation.isPending}
+        >
+          {mutation.isPending ? 'Adding…' : 'Add book'}
+        </button>
+      </div>
     </form>
   );
 }

@@ -1,19 +1,24 @@
-import BookForm from './components/BookForm.jsx';
+import { useState } from 'react';
+import AddBookDialog from './components/AddBookDialog.jsx';
 import BookList from './components/BookList.jsx';
+import StatusFilter from './components/StatusFilter.jsx';
 import './styles/App.css';
 
 function App() {
+  // Lives here so the filter can sit in the same row as "Add book"
+  const [filter, setFilter] = useState('all');
+
   return (
     <main className="app">
-      <h1>📚 Bookshelf</h1>
-      <section aria-labelledby="add-title">
-        <h2 id="add-title">Add a book</h2>
-        <BookForm />
-      </section>
-      <section aria-labelledby="shelf-title">
-        <h2 id="shelf-title">My books</h2>
-        <BookList />
-      </section>
+      <header className="app-header">
+        <h1>My books</h1>
+        <div className="app-actions">
+          <StatusFilter value={filter} onChange={setFilter} />
+          <AddBookDialog />
+        </div>
+      </header>
+
+      <BookList filter={filter} />
     </main>
   );
 }

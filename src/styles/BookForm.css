@@ -1,24 +1,45 @@
 .book-form {
   display: grid;
-  gap: 1rem;
-  background: var(--surface);
-  border-radius: 8px;
-  padding: 1.5rem;
+  /* Two columns when they fit, one on narrow screens */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
 }
 
 .field {
-  display: grid;
-  gap: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
 }
 
+.field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Same fixed height so inputs and selects line up */
 .field input,
 .field select {
-  padding: 0.5rem;
-  border: 1px solid var(--text-muted);
-  border-radius: 4px;
+  height: 40px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
   background: var(--bg);
   color: var(--text);
   font: inherit;
+}
+
+.field select {
+  padding-right: 2.25rem;
+}
+
+.field input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.field input:hover,
+.field select:hover {
+  border-color: var(--text-muted);
 }
 
 .field [aria-invalid='true'] {
@@ -27,22 +48,17 @@
 
 .hint {
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
-.book-form button {
-  justify-self: start;
-  padding: 0.5rem 1rem;
-  border: none;
-  border-radius: 4px;
-  background: var(--accent);
-  color: var(--bg);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+.form-error {
+  grid-column: 1 / -1;
 }
 
-.book-form button:disabled {
-  opacity: 0.6;
-  cursor: wait;
+.form-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
 }
