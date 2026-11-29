@@ -40,3 +40,12 @@ export async function createBook(book) {
   });
   return validate(bookSchema, data);
 }
+
+export async function updateBookStatus({ id, status }) {
+  const data = await request(`/books/${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ status }),
+  });
+  return validate(bookSchema, data);
+}
