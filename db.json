@@ -12,14 +12,14 @@
       "title": "The Hobbit",
       "author": "J. R. R. Tolkien",
       "isbn": "9780547928227",
-      "status": "reading"
+      "status": "read"
     },
     {
       "id": "3",
       "title": "Pride and Prejudice",
       "author": "Jane Austen",
       "isbn": "9780141439518",
-      "status": "pending"
+      "status": "read"
     },
     {
       "id": "4",

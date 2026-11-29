@@ -27,8 +27,10 @@ function validate(schema, data) {
   return result.data;
 }
 
-export async function getBooks() {
-  const data = await request('/books');
+// status: 'all' or one of STATUSES (json-server filters with ?status=…)
+export async function getBooks(status) {
+  const path = status === 'all' ? '/books' : `/books?status=${status}`;
+  const data = await request(path);
   return validate(booksSchema, data);
 }
 

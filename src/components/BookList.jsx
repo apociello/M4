@@ -1,24 +1,55 @@
-import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { getBooks } from '../services/books.js';
 import BookCard from './BookCard.jsx';
+import StatusFilter from './StatusFilter.jsx';
 import '../styles/BookList.css';
 
 function BookList() {
-  const { data: books, isPending, isError, error } = useQuery({
-    queryKey: ['books'],
-    queryFn: getBooks,
+  const [filter, setFilter] = useState('all');
+
+  const {
+    data: books,
+    isPending,
+    isError,
+    error,
+    isFetching,
+  } = useQuery({
+    queryKey: ['books', filter],
+    queryFn: () => getBooks(filter),
+    placeholderData: keepPreviousData,
   });
 
-  if (isPending) return <p role="status">Loading your books…</p>;
-  if (isError) return <p role="alert" className="error">{error.message}</p>;
-  if (books.length === 0) return <p>Your shelf is empty. Add your first book!</p>;
+  let content;
+  if (isPending) {
+    content = <p role="status">Loading your books…</p>;
+  } else if (isError) {
+    content = <p role="alert" className="error">{error.message}</p>;
+  } else if (books.length === 0) {
+    content = (
+      <p>
+        {filter === 'all'
+          ? 'Your shelf is empty. Add your first book!'
+          : 'No books with this status.'}
+      </p>
+    );
+  } else {
+    content = (
+      <ul className="book-list">
+        {books.map((book) => (
+          <BookCard key={book.id} book={book} />
+        ))}
+      </ul>
+    );
+  }
 
   return (
-    <ul className="book-list">
-      {books.map((book) => (
-        <BookCard key={book.id} book={book} />
-      ))}
-    </ul>
+    <>
+      <StatusFilter value={filter} onChange={setFilter} />
+      {/* isFetching: there is data on screen, but a newer version is on its way */}
+      {isFetching && !isPending && <p className="updating">Updating…</p>}
+      {content}
+    </>
   );
 }
 
