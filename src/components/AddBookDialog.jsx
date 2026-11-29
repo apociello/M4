@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react';
 import BookForm from './BookForm.jsx';
 import '../styles/AddBookDialog.css';
 
-function AddBookDialog() {
+function AddBookDialog({ onAdded }) {
   const dialogRef = useRef(null);
   // A new key remounts the form, so it opens empty every time
   const [formKey, setFormKey] = useState(0);
@@ -15,6 +15,11 @@ function AddBookDialog() {
 
   function close() {
     dialogRef.current.close();
+  }
+
+  function handleAdded(book) {
+    close();
+    onAdded(book);
   }
 
   // A click on the dialog element itself (not its content) is a click on the backdrop
@@ -38,7 +43,7 @@ function AddBookDialog() {
       >
         <div className="dialog-content">
           <h2 id="add-title">Add a book</h2>
-          <BookForm key={formKey} onAdded={close} onCancel={close} />
+          <BookForm key={formKey} onAdded={handleAdded} onCancel={close} />
         </div>
       </dialog>
     </>

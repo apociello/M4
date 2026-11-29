@@ -3,12 +3,10 @@ import { getBooks } from '../services/books.js';
 import BookCard from './BookCard.jsx';
 import '../styles/BookList.css';
 
-function BookList({ filter }) {
+function BookList({ filter, onDeleted }) {
   const { data: books, isPending, isError, error } = useQuery({
-    // The filter is part of the key: each filter has its own cache entry
     queryKey: ['books', filter],
     queryFn: () => getBooks(filter),
-    // Keep showing the previous list while the new filter loads
     placeholderData: keepPreviousData,
   });
 
@@ -41,7 +39,7 @@ function BookList({ filter }) {
   return (
     <ul className="book-list">
       {books.map((book) => (
-        <BookCard key={book.id} book={book} />
+        <BookCard key={book.id} book={book} onDeleted={onDeleted} />
       ))}
     </ul>
   );

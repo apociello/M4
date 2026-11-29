@@ -4,7 +4,7 @@ import { STATUSES, STATUS_LABELS } from '../schemas/book.js';
 import { deleteBook, updateBookStatus } from '../services/books.js';
 import '../styles/BookCard.css';
 
-function BookCard({ book }) {
+function BookCard({ book, onDeleted }) {
   const queryClient = useQueryClient();
   const statusMutation = useMutation({
     mutationFn: updateBookStatus,
@@ -18,7 +18,10 @@ function BookCard({ book }) {
 
   const deleteMutation = useMutation({
     mutationFn: deleteBook,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['books'] }),
+    onSuccess: () => {
+      onDeleted(book);
+      return queryClient.invalidateQueries({ queryKey: ['books'] });
+    },
   });
 
   function handleDelete() {
