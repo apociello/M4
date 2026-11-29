@@ -1,39 +1,89 @@
 .book-card {
+  padding: 1.25rem;
   background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 1rem;
+}
+
+.book-info h3 {
+  font-size: 1.125rem;
 }
 
 .book-author {
+  margin-top: 0.125rem;
   color: var(--text-muted);
+}
+
+.book-isbn {
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
 }
 
 .book-status {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 0.5rem;
   font-size: 0.875rem;
+}
+
+/* Small coloured dot to tell the statuses apart at a glance */
+.status-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status-pending);
+}
+
+.status-dot[data-status='reading'] {
+  background: var(--status-reading);
+}
+
+.status-dot[data-status='read'] {
+  background: var(--status-read);
 }
 
 .book-status select {
-  padding: 0.25rem 0.5rem;
-  border: 1px solid currentColor;
-  border-radius: 4px;
+  min-width: 120px;
+  height: 32px;
+  padding: 0 2.25rem 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
   background: var(--bg);
+  color: var(--text);
   font: inherit;
+  cursor: pointer;
 }
 
+/* Icon button: grey, a bit lighter on hover */
 .delete-button {
-  margin-top: 0.75rem;
-  padding: 0.25rem 0.75rem;
-  border: 1px solid var(--error);
-  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
   background: transparent;
-  color: var(--error);
-  font: inherit;
-  font-size: 0.875rem;
+  color: var(--text-muted);
   cursor: pointer;
+}
+
+.delete-button:hover {
+  background: var(--surface-hover);
+  color: var(--text);
 }
 
 .delete-button:disabled {
@@ -41,14 +91,6 @@
   cursor: wait;
 }
 
-.status-pending {
-  color: var(--text);
-}
-
-.status-reading {
-  color: var(--accent);
-}
-
-.status-read {
-  color: var(--success);
+.book-info .error {
+  margin-top: 0.5rem;
 }

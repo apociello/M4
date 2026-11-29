@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { Trash2 } from 'lucide-react';
 import { STATUSES, STATUS_LABELS } from '../schemas/book.js';
 import { deleteBook, updateBookStatus } from '../services/books.js';
 import '../styles/BookCard.css';
@@ -26,51 +27,59 @@ function BookCard({ book }) {
     }
   }
 
-  const selectId = `status-${book.id}`;
-
   return (
     <li className="book-card">
-      <h3>{book.title}</h3>
-      <p className="book-author">{book.author}</p>
+      <div className="book-info">
+        <h3>{book.title}</h3>
+        <p className="book-author">{book.author}</p>
+        <p className="book-isbn">ISBN {book.isbn}</p>
 
-      <div className="book-status">
-        <label htmlFor={selectId}>Status</label>
-        <select
-          id={selectId}
-          className={`status-${status}`}
-          value={status}
-          onChange={(event) =>
-            statusMutation.mutate({ id: book.id, status: event.target.value })
-          }
-        >
-          {STATUSES.map((option) => (
-            <option key={option} value={option}>
-              {STATUS_LABELS[option]}
-            </option>
-          ))}
-        </select>
+        <div className="book-actions">
+          <div className="book-status">
+            {/* Decorative: the select already says the status in words */}
+            <span className="status-dot" data-status={status} aria-hidden="true" />
+            <div className="select-wrap">
+              {/* No visible label: the select already shows the status */}
+              <select
+                aria-label={`Status of ${book.title}`}
+                value={status}
+                onChange={(event) =>
+                  statusMutation.mutate({ id: book.id, status: event.target.value })
+                }
+              >
+                {STATUSES.map((option) => (
+                  <option key={option} value={option}>
+                    {STATUS_LABELS[option]}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="delete-button"
+            onClick={handleDelete}
+            disabled={deleteMutation.isPending}
+            aria-label={`Delete ${book.title}`}
+            title="Delete"
+          >
+            {/* Lucide icons are aria-hidden: the button name comes from aria-label */}
+            <Trash2 size={18} />
+          </button>
+        </div>
+
+        {statusMutation.isError && (
+          <p role="alert" className="error">
+            {statusMutation.error.message}
+          </p>
+        )}
+        {deleteMutation.isError && (
+          <p role="alert" className="error">
+            {deleteMutation.error.message}
+          </p>
+        )}
       </div>
-
-      <button
-        type="button"
-        className="delete-button"
-        onClick={handleDelete}
-        disabled={deleteMutation.isPending}
-        aria-label={`Delete ${book.title}`}
-      >
-        {deleteMutation.isPending ? 'Deleting…' : 'Delete'}
-      </button>
-
-      {statusMutation.isError && (
-        <p role="alert" className="error">
-          {statusMutation.error.message}
-        </p>
-      )}
-      {deleteMutation.isError && (
-        <p role="alert" className="error">
-          {deleteMutation.error.message}
-        </p>
-      )}
     </li>
   );
 }
