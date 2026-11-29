@@ -5,7 +5,7 @@
       "title": "1984",
       "author": "George Orwell",
       "isbn": "9780451524935",
-      "status": "pending"
+      "status": "read"
     },
     {
       "id": "2",
@@ -26,6 +26,27 @@
       "title": "Cien años de soledad",
       "author": "Gabriel García Márquez",
       "isbn": "9788497592208",
+      "status": "pending"
+    },
+    {
+      "id": "5",
+      "title": "Dune",
+      "author": "Frank Herbert",
+      "isbn": "9780441172719",
+      "status": "reading"
+    },
+    {
+      "id": "6",
+      "title": "Sapiens",
+      "author": "Yuval Noah Harari",
+      "isbn": "9780062316097",
+      "status": "read"
+    },
+    {
+      "id": "7",
+      "title": "The Name of the Wind",
+      "author": "Patrick Rothfuss",
+      "isbn": "9780756404741",
       "status": "pending"
     }
   ],
