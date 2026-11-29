@@ -21,6 +21,19 @@ body {
   line-height: 1.5;
 }
 
+/* Visible focus for keyboard users (mouse clicks don't show it) */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Browsers also show focus on inputs and selects after a click: keep it subtle */
+input:focus-visible,
+select:focus-visible {
+  outline: 1px solid var(--text-muted);
+  outline-offset: 1px;
+}
+
 .app {
   max-width: 800px;
   margin: 0 auto;
