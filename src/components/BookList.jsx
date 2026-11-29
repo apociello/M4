@@ -1,14 +1,9 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { getBooks } from '../services/books.js';
+import { useBooks } from '../hooks/useBooks.js';
 import BookCard from './BookCard.jsx';
 import '../styles/BookList.css';
 
 function BookList({ filter, onDeleted }) {
-  const { data: books, isPending, isError, error } = useQuery({
-    queryKey: ['books', filter],
-    queryFn: () => getBooks(filter),
-    placeholderData: keepPreviousData,
-  });
+  const { data: books, isPending, isError, error } = useBooks(filter);
 
   if (isPending) {
     return (

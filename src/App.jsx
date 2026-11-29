@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import AddBookDialog from './components/AddBookDialog.jsx';
 import BookList from './components/BookList.jsx';
 import StatusFilter from './components/StatusFilter.jsx';
+import { useBooks } from './hooks/useBooks.js';
 import './styles/App.css';
 
 const TOAST_DURATION_MS = 4000;
@@ -11,6 +12,9 @@ function App() {
   const [filter, setFilter] = useState('all');
   // An object (new every time), so the same message twice in a row restarts the timer
   const [toast, setToast] = useState(null);
+
+  // Same query as BookList: no extra request, the count is derived from its data
+  const { data: books } = useBooks(filter);
 
   function showToast(text) {
     setToast({ text });
@@ -27,7 +31,10 @@ function App() {
   return (
     <main className="app">
       <header className="app-header">
-        <h1>My books</h1>
+        <div className="app-title">
+          <h1>My books</h1>
+          {books && <span className="book-count">({books.length})</span>}
+        </div>
         <div className="app-actions">
           <StatusFilter value={filter} onChange={setFilter} />
           <AddBookDialog
