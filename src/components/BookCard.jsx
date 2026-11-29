@@ -1,12 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { STATUSES, STATUS_LABELS } from '../schemas/book.js';
-import { updateBookStatus } from '../services/books.js';
+import { deleteBook, updateBookStatus } from '../services/books.js';
 
 function BookCard({ book }) {
   const queryClient = useQueryClient();
   const statusMutation = useMutation({
     mutationFn: updateBookStatus,
-    // Returning the promise keeps the mutation pending until the list is fetched again
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['books'] }),
   });
 
@@ -14,6 +13,17 @@ function BookCard({ book }) {
   const status = statusMutation.isPending
     ? statusMutation.variables.status
     : book.status;
+
+  const deleteMutation = useMutation({
+    mutationFn: deleteBook,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['books'] }),
+  });
+
+  function handleDelete() {
+    if (window.confirm(`Delete "${book.title}" from your shelf?`)) {
+      deleteMutation.mutate(book.id);
+    }
+  }
 
   const selectId = `status-${book.id}`;
 
@@ -41,9 +51,24 @@ function BookCard({ book }) {
         </select>
       </div>
 
+      <button
+        type="button"
+        className="delete-button"
+        onClick={handleDelete}
+        disabled={deleteMutation.isPending}
+        aria-label={`Delete ${book.title}`}
+      >
+        {deleteMutation.isPending ? 'Deleting…' : 'Delete'}
+      </button>
+
       {statusMutation.isError && (
         <p role="alert" className="error">
           {statusMutation.error.message}
+        </p>
+      )}
+      {deleteMutation.isError && (
+        <p role="alert" className="error">
+          {deleteMutation.error.message}
         </p>
       )}
     </li>

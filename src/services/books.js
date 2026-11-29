@@ -49,3 +49,9 @@ export async function updateBookStatus({ id, status }) {
   });
   return validate(bookSchema, data);
 }
+
+export async function deleteBook(id) {
+  // json-server answers with the deleted book
+  const data = await request(`/books/${id}`, { method: 'DELETE' });
+  return validate(bookSchema, data);
+}
