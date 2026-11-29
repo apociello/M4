@@ -64,18 +64,18 @@ function BookForm({ onAdded, onCancel }) {
       </div>
 
       <div className="field">
-        <label htmlFor="isbn">ISBN</label>
+        {/* The format hint is part of the label, so screen readers read it too */}
+        <label htmlFor="isbn">
+          ISBN <span className="label-hint">(10 or 13 digits)</span>
+        </label>
         <input
           id="isbn"
           inputMode="numeric"
           placeholder="978-0-451-52493-5"
           {...register('isbn')}
           aria-invalid={!!errors.isbn}
-          aria-describedby={errors.isbn ? 'isbn-hint isbn-error' : 'isbn-hint'}
+          aria-describedby={errors.isbn ? 'isbn-error' : undefined}
         />
-        <p id="isbn-hint" className="hint">
-          10 or 13 digits, on the back cover. Hyphens are fine.
-        </p>
         <FieldError id="isbn-error" error={errors.isbn} />
       </div>
 
